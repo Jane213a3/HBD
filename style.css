@@ -1,0 +1,277 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #000000;
+    color: white;
+    font-family: Georgia, serif;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 35px;
+}
+
+.title {
+    font-size: 38px;
+    letter-spacing: 5px;
+    color: #e6f2ff;
+    text-shadow: 0 0 15px #8bbcff;
+}
+
+.subtitle {
+    margin-top: 12px;
+    color: #a8bfdc;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+/* 聖誕樹區域 */
+
+.tree-container {
+    width: 100%;
+    height: 440px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 900px;
+    overflow: visible;
+}
+
+#tree {
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    line-height: 17px;
+    font-weight: bold;
+    white-space: pre;
+    text-align: center;
+    transform-origin: center center;
+    will-change: contents;
+    filter: drop-shadow(0 0 12px #087b36);
+}
+
+/* 提示文字 */
+
+.hint {
+    color: #9eb6d5;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: -5px;
+}
+
+/* 禮物盒 */
+
+.gift {
+    margin-top: 25px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gift:hover {
+    transform: scale(1.12);
+}
+
+.gift-box {
+    width: 65px;
+    height: 55px;
+    background: linear-gradient(135deg, #d94365, #922442);
+    position: relative;
+    border-radius: 5px;
+    box-shadow: 0 0 20px #ff527a66;
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: -5px;
+    width: 75px;
+    height: 14px;
+    background: #ed6680;
+    border-radius: 4px;
+}
+
+.gift-ribbon {
+    position: absolute;
+    width: 12px;
+    height: 100%;
+    background: #ffe0a0;
+    left: 27px;
+}
+
+.gift-bow {
+    position: absolute;
+    top: -30px;
+    left: 23px;
+    color: #ffe0a0;
+    font-size: 30px;
+}
+
+/* 生日祝福 */
+
+.message {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.5s;
+}
+
+.message.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.message-content {
+    width: 320px;
+    padding: 40px 25px;
+    border: 1px solid #9acbff88;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        #172944,
+        #0b1428
+    );
+    text-align: center;
+    box-shadow: 0 0 40px #8bbcff55;
+    animation: appear 0.7s ease;
+}
+
+.heart {
+    font-size: 45px;
+    color: #ff9eb7;
+    margin-bottom: 15px;
+}
+
+.message-content h2 {
+    font-size: 24px;
+    color: #e6c9ff;
+    letter-spacing: 3px;
+}
+
+.message-content h3 {
+    margin-top: 15px;
+    font-size: 21px;
+    color: #f4e3ff;
+}
+
+.message-content p {
+    margin-top: 20px;
+    font-size: 22px;
+    color: #a9dfff;
+    letter-spacing: 3px;
+}
+
+.decoration {
+    margin-top: 25px;
+    color: #f6d9a5;
+    letter-spacing: 5px;
+}
+
+@keyframes appear {
+    from {
+        transform: translateY(20px) scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* 星星 */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white, transparent),
+        radial-gradient(2px 2px at 30% 70%, #a8d9ff, transparent),
+        radial-gradient(2px 2px at 70% 25%, white, transparent),
+        radial-gradient(2px 2px at 85% 65%, #c7dfff, transparent),
+        radial-gradient(2px 2px at 50% 45%, white, transparent),
+        radial-gradient(2px 2px at 20% 90%, #b9d7ff, transparent);
+    background-size: 250px 250px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* 飄雪 */
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: 0.7;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+@media (max-width: 600px) {
+    .title {
+        font-size: 27px;
+    }
+
+    #tree {
+        font-size: 11px;
+        line-height: 14px;
+    }
+
+    .tree-container {
+        height: 390px;
+    }
+}
+
+.birthday-letter {
+    margin-top: 20px;
+    color: #d5e4f5;
+    font-family: "Microsoft JhengHei", sans-serif;
+    font-size: 13px;
+    line-height: 2.2;
+    letter-spacing: 1px;
+    text-align: center;
+    white-space: pre-line;
+    padding: 0 5px;
+    text-shadow: 0 0 8px #8bbcff44;
+}
